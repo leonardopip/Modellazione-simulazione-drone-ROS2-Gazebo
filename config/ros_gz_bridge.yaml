@@ -18,6 +18,19 @@
   gz_type_name: "gz.msgs.Model"
   direction: GZ_TO_ROS  
 
+- ros_topic_name: "/camera/image_raw"
+  gz_topic_name: "/camera/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/camera_info"
+  gz_topic_name: "/camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+
 # Comando dei motori del drone
 - ros_topic_name: "/X3/gazebo/command/motor_speed"
   gz_topic_name: "/X3/gazebo/command/motor_speed"
