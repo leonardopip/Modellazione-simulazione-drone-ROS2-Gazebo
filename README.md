@@ -1,4 +1,5 @@
 # Modello UAV x3
+![Modello](./images/sistema%20di%20riferimento%20del%20base%20link%20.png)
 Il modello del drone è stato scaricato dalla libreria Fuel di gazebo
 ```bibtex
 @online{GazeboFuel-OpenRobotics-X3-UAV,
@@ -64,3 +65,5 @@ http://127.0.0.1:8000/
 
 ```
 
+# Controllore
+[Apri la documentazione del Controllore](./Controller/README.md)
