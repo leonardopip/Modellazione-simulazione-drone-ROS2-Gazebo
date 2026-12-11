@@ -5,7 +5,7 @@ syms x y z tx ty tz real
 syms dx dy dz dtx dty dtz real
 syms ddx ddy ddz ddtx ddty ddtz real
 syms m g beta Ixx Iyy Izz real
-syms k b l w0 w1 w2 w3 real
+syms k b A B w0 w1 w2 w3 real
 
 q   = [x;  y;  z;  tx;  ty;  tz];
 dq  = [dx; dy; dz; dtx; dty; dtz];
@@ -36,9 +36,9 @@ EL = ddt_dT_ddq - jacobian(T, q).' + jacobian(V, q).' + jacobian(D, dq).';
 
 %% Forze generalizzate
 Tau_tot     = k*(w0^2 + w1^2 + w2^2 + w3^2);
-Tau_theta_x = k*l*sqrt(2)*(-(w0^2 + w2^2) + (w3^2 + w1^2));
-Tau_theta_y = k*l*sqrt(2)*(-(w2^2 + w1^2) + (w3^2 + w0^2));
-Tau_theta_z = b*((w2^2 + w3^2) - (w0^2 + w1^2));
+Tau_theta_x = k*A*((w1^2+w2^2)-(w3^2+w0^2));
+Tau_theta_y = k*B*((w1^2+w3^2)-(w2^2+w0^2));
+Tau_theta_z = b*(-(w0^2 + w1^2) + (w2^2 + w3^2));
 
 R = [cos(ty)*cos(tz), sin(tx)*sin(ty)*cos(tz) - cos(tx)*sin(tz), cos(tx)*sin(ty)*cos(tz) + sin(tx)*sin(tz);
      cos(ty)*sin(tz), sin(tx)*sin(ty)*sin(tz) + cos(tx)*cos(tz), cos(tx)*sin(ty)*sin(tz) - sin(tx)*cos(tz);
@@ -61,7 +61,7 @@ ddq_explicit = [ddq_trans; ddq_rot];
 
 %% Generazione file
 u      = [w0; w1; w2; w3];
-params = [m; g; beta; Ixx; Iyy; Izz; k; b; l];
+params = [m; g; beta; Ixx; Iyy; Izz; k; b; A; B];
 
 matlabFunction(ddq_explicit, ...
     'File', 'quadrotor_dynamics', ...

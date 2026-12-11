@@ -5,79 +5,162 @@ clc
 
 m = 1.5; g = 9.8; beta = 0.05;
 Ixx = 0.035; Iyy = 0.07; Izz = 0.098;
-k = 8.55e-6; b = 1.37e-7; l = 0.25;
-par = [m;g;beta;Ixx;Iyy;Izz;k;b;l];
+k = 8.55e-6; b = 1.37e-7; A= 0.22; B = 0.13;
+par = [m;g;beta;Ixx;Iyy;Izz;k;b;A;B];
 I = diag([Ixx,Iyy,Izz]);
 
-kRx = 100;
-kRy = 100;
-kRz = 10;
+%fatto a caso
+% 
+% kRx = 25;
+% kRy = 25; 
+% kRz = 4;
+% 
+% kR = diag([kRx,kRy,kRz]);
+% 
+% kOx =8.57;
+% kOy=9.29;
+% kOz=3.49;
+% 
+% kO = diag([kOx,kOy,kOz]);
+% 
+% kp = 2.25;
+% kd = 2.9667;
 
-kOx =1;
-kOy=1;
-kOz=1;
+% 10 volte piu veloce 3s settling
+% kRx = 377.65;
+% kRy = 377.65; 
+% kRz = 94.41;
+% 
+% kR = diag([kRx,kRy,kRz]);
+% 
+% kOx = 37.41;
+% kOy= 38.15;
+% kOz= 18.92;
+% 
+% kO = diag([kOx,kOy,kOz]);
+% 
+% kp = 3.85;
+% kd = 3.78;
+
+% %8 volte piu veloce 3s settling
+% kRx = 241.70;
+% kRy = 241.70; 
+% kRz = 60.42;
+% 
+% kR = diag([kRx,kRy,kRz]);
+% 
+% kOx = 29.66;
+% kOy= 30.38;
+% kOz= 15.04;
+% 
+% kO = diag([kOx,kOy,kOz]);
+% 
+% kp = 3.85;
+% kd = 3.78;
 
 
-%% Parametri
-tsim = 30;
+% %6 volte piu veloce 3s settling
+% kRx = 135.96;
+% kRy = 135.96; 
+% kRz = 33.99;
+% 
+% kR = diag([kRx,kRy,kRz]);
+% 
+% kOx = 21.89;
+% kOy= 22.61;
+% kOz= 11.15;
+% kO = diag([kOx,kOy,kOz]);
+% 
+% kp = 3.85;
+% kd = 3.78;
+
+%8 volte piu veloce con 7s
+kRx = 44.39;
+kRy = 44.39; 
+kRz = 11.10;
+
+kR = diag([kRx,kRy,kRz]);
+
+kOx = 11.90;
+kOy= 12.61;
+kOz= 6.15;
+kO = diag([kOx,kOy,kOz]);
+
+kp = 1.63;
+kd = 0.69;
+
+
+
+
+
+tsim = 40;
 dt = 0.02; %50Hz di aggiornamento sulla traiettoria
+tzero = 0:dt:10-dt;
+thover = 10:dt:20-dt;
+tmotion_x = 20:dt:30-dt;
+tmotion_y = 30:dt:tsim-dt;
 
-thover = 0:dt:5;
-tmotion = 5+dt:dt:tsim;
+xZero = zeros(size(tzero));
+yZero = zeros(size(tzero));
+zZero = ones(size(tzero));
 
-L = 2;
 
-%% Fase 1: Hovering e salita
-
+% Fase 1: step su z
 xHover = zeros(size(thover));
 yHover = zeros(size(thover));
-zHover = linspace(0,1,length(thover));
+%Hover = linspace(0,1,size(xHover,2));
+zHover = ones(size(thover));
+%zHover = zeros(size(thover));
 
-%% Fase 2: Movimento
+% Fase 2: Step su x
 
-xMotion = L*linspace(0,1,length(tmotion));
-yMotion = L*linspace(0,1,length(tmotion));
-zMotion = ones(size(tmotion));
+xMotion = ones(size(tmotion_x));
+yMotion = zeros(size(tmotion_x));
+zMotion = ones(size(tmotion_x));
+% Fase 3: Step su y
+xMotion_2 = ones(size(tmotion_y));
+yMotion_2 = ones(size(tmotion_y));
+zMotion_2 = ones(size(tmotion_y));
 
-%% Traiettoria completa
+% Traiettoria completa
 
-time = [thover, tmotion];
+time = 0:dt:tsim-dt;
 
-xTrajectory = [xHover, xMotion];
-yTrajectory = [yHover, yMotion];
-zTrajectory = [zHover, zMotion];
+xTrajectory = [xZero, xHover, xMotion, xMotion_2];
+yTrajectory = [yZero, yHover, yMotion, yMotion_2];
+zTrajectory = [zZero, zHover, zMotion, zMotion_2];
 
-%% Velocità desiderate
+% Velocità desiderate
 
-dxTrajectory = gradient(xTrajectory,dt);
-dyTrajectory = gradient(yTrajectory,dt);
-dzTrajectory = gradient(zTrajectory,dt);
+dxTrajectory = 0*gradient(xTrajectory,dt);
+dyTrajectory = 0*gradient(yTrajectory,dt);
+dzTrajectory = 0*gradient(zTrajectory,dt);
 
-%% Accelerazioni desiderate
+% Accelerazioni desiderate
 
 ddxTrajectory = gradient(dxTrajectory,dt);
 ddyTrajectory = gradient(dyTrajectory,dt);
 ddzTrajectory = gradient(dzTrajectory,dt);
 
-%% Orientamento desiderato
+% Orientamento desiderato
 
 phiTrajectory = zeros(size(time));
 thetaTrajectory = zeros(size(time));
 psiTrajectory = zeros(size(time));
 
-%% Velocità angolari desiderate
+% Velocità angolari desiderate
 
 dphiTrajectory = zeros(size(time));
 dthetaTrajectory = zeros(size(time));
 dpsiTrajectory = zeros(size(time));
 
-%% Accelerazioni angolari desiderate
+% Accelerazioni angolari desiderate
 
 ddphiTrajectory = zeros(size(time));
 ddthetaTrajectory = zeros(size(time));
 ddpsiTrajectory = zeros(size(time));
 
-%% Riferimenti per Simulink
+% Riferimenti per Simulink
 
 des_q = [time' xTrajectory' yTrajectory' zTrajectory' ...
          phiTrajectory' thetaTrajectory' psiTrajectory'];
@@ -90,7 +173,7 @@ des_ddq = [time' ddxTrajectory' ddyTrajectory' ddzTrajectory' ...
 
 
 %% Simulazione
-sys_out = sim("test1.slx");
+sys_out = sim("PD_simulato_2.slx");
 
 %% FIGURA 1 - Posizione
 

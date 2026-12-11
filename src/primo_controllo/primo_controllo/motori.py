@@ -19,7 +19,7 @@ class PublisherVelocity(Node):
 
         self.vel_msg = Actuators(velocity=[float(velocita)] * 4)
         self.last_cmd = self.get_clock().now()
-        self.create_timer(0.01, self.timer_callback)   # 100 Hz
+        self.create_timer(0.02, self.timer_callback)   # 50 Hz
 
     def cmd_callback(self, msg):
         if len(msg.data) != 4:

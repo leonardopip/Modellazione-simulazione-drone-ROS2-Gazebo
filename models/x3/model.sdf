@@ -303,8 +303,8 @@
       <link name="X3/camera_link">
     <pose>0.10 0 -0.03 0 0.3 0</pose>
     <inertial>
-      <mass>0.05</mass>
-      <inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia>
+      <mass>0.000005</mass>
+      <inertia><ixx>1e-9</ixx><iyy>1e-9</iyy><izz>1e-9</izz></inertia>
     </inertial>
     <visual name="camera_visual">
       <geometry><box><size>0.03 0.06 0.03</size></box></geometry>
